@@ -1,0 +1,9 @@
+{
+  "name": "truth-or-dare-party",
+  "version": "1.0.0",
+  "description": "A real-time truth or dare web app for playing with friends online.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

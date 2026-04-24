@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TruthLoop</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">TruthLoop</p>
+        <h1>Play truth or dare online with your favorite chaos crew.</h1>
+        <p class="hero-copy">
+          Create a room, invite friends with a code, and keep the game moving live in one shared space.
+        </p>
+
+        <div class="panel-grid">
+          <form class="panel" id="create-form">
+            <h2>Start a room</h2>
+            <label>
+              Your name
+              <input id="create-name" name="name" maxlength="24" placeholder="Taylor" required />
+            </label>
+            <button type="submit" class="primary-button">Create room</button>
+          </form>
+
+          <form class="panel" id="join-form">
+            <h2>Join friends</h2>
+            <label>
+              Your name
+              <input id="join-name" name="name" maxlength="24" placeholder="Jordan" required />
+            </label>
+            <label>
+              Room code
+              <input id="join-code" name="code" maxlength="5" placeholder="AB12C" required />
+            </label>
+            <button type="submit" class="secondary-button">Join room</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="game-card hidden" id="game-view">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Live room</p>
+            <h2 id="room-title">Room</h2>
+          </div>
+          <div class="pill-row">
+            <button id="copy-code" class="ghost-button" type="button">Copy invite code</button>
+            <button id="leave-room" class="ghost-button danger" type="button">Leave</button>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <article class="status-card spotlight">
+            <p class="status-label">Current turn</p>
+            <h3 id="turn-player">Waiting for players</h3>
+            <p id="phase-message">Invite a few friends to get the game started.</p>
+            <div class="choice-row hidden" id="choice-row">
+              <button id="truth-btn" class="choice-button truth" type="button">Truth</button>
+              <button id="dare-btn" class="choice-button dare" type="button">Dare</button>
+            </div>
+            <button id="start-game" class="primary-button hidden" type="button">Start game</button>
+            <button id="next-turn" class="secondary-button hidden" type="button">Next turn</button>
+          </article>
+
+          <article class="status-card">
+            <p class="status-label">Prompt</p>
+            <div id="prompt-box" class="prompt-box">
+              <p class="prompt-empty">No prompt yet. The active player will choose truth or dare.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="board-grid">
+          <article class="panel">
+            <div class="section-heading">
+              <h3>Players</h3>
+              <span id="player-count" class="count-chip">0 online</span>
+            </div>
+            <div id="player-list" class="player-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <h3>Add your own prompts</h3>
+              <span id="custom-count" class="count-chip">0 custom cards</span>
+            </div>
+            <form id="prompt-form" class="prompt-form">
+              <div class="segmented-control">
+                <label><input type="radio" name="type" value="truth" checked /> <span>Truth</span></label>
+                <label><input type="radio" name="type" value="dare" /> <span>Dare</span></label>
+              </div>
+              <textarea
+                id="prompt-input"
+                name="text"
+                maxlength="180"
+                placeholder="Add an inside-joke prompt for the room..."
+                required
+              ></textarea>
+              <button type="submit" class="secondary-button">Add prompt</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <h3>Recent rounds</h3>
+              <span class="count-chip">Live feed</span>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
